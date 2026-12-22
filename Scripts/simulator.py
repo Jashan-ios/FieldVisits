@@ -8,9 +8,11 @@ if not data:
 devices = json.loads(data)["devices"]
 phones = []
 for runtime, group in devices.items():
-    if ".iOS-" not in runtime:
+    # Some runtimes append a device identifier, e.g. iOS-27-2-iPhone19-4.
+    match = re.search(r"\.iOS-(\d+(?:-\d+)*)", runtime)
+    if not match:
         continue
-    version = tuple(map(int, runtime.split(".iOS-")[1].split("-")))
+    version = tuple(map(int, match[1].split("-")))
     for device in group:
         model = device["deviceTypeIdentifier"].split(".")[-1]
         if model.startswith("iPhone") and version >= (17,):
