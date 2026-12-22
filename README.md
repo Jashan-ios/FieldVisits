@@ -39,4 +39,4 @@ I would replace continuous polling with a wake-up at the earliest retry date, ke
 
 For a production API I would enforce a unique visit ID on the server and test a dropped response after a successful write. UserDefaults is only a stand-in for the server here. Sync runs while the app is active and resumes on launch. Photos and background uploads are out of scope.
 
-I used Codex for planning, implementation and verification. Xcode built the app and test bundle for a generic iOS simulator. All seven tests passed on macOS using the same model, service and test sources in a temporary Swift package. CoreSimulator refused connections in the build environment, so simulator execution, manual UI checks and a screen recording remain outstanding.
+I used Codex to plan and implement the app, review the sync logic and troubleshoot simulator selection. I ran `make run` successfully on my Mac with Xcode 27.2. The iOS app and test bundle compiled, and all seven tests passed on macOS using the same model, service and test sources in a temporary Swift package. I haven't confirmed a full test run on the iOS simulator or included a screen recording.
