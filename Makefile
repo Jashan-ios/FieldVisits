@@ -10,6 +10,12 @@ run: boot
 	$(XCODE) build
 	xcrun simctl install "$(DEVICE)" "$(BUILD)/Build/Products/Debug-iphonesimulator/FieldVisits.app"
 	xcrun simctl launch --terminate-running-process "$(DEVICE)" com.example.FieldVisits
+	@dev="$${DEVELOPER_DIR:-$$(xcode-select -p)}"; \
+	if [ -d "$$dev/../Applications/DeviceHub.app" ]; then \
+		open "$$dev/../Applications/DeviceHub.app"; \
+	else \
+		open "$$dev/Applications/Simulator.app" --args -CurrentDeviceUDID "$(DEVICE)"; \
+	fi || echo "FieldVisits launched. Open the booted device in Xcode to view it."
 
 test: boot
 	$(XCODE) test
@@ -17,4 +23,3 @@ test: boot
 boot:
 	@test -n "$(DEVICE)" || { echo "No accessible iPhone simulator. Check xcrun simctl list devices available."; exit 1; }
 	xcrun simctl bootstatus "$(DEVICE)" -b
-	open -a Simulator --args -CurrentDeviceUDID "$(DEVICE)"
