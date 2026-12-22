@@ -9,8 +9,7 @@ final class SyncService {
     private let api: any VisitAPI
     private var loop: Task<Void, Never>?
     private var isSyncing = false
-    private var requested = false
-    private var forceRequested = false
+    private var pendingForce: Bool?
     private(set) var storageError: String?
 
     init(context: ModelContext, api: any VisitAPI) {
@@ -22,28 +21,27 @@ final class SyncService {
         guard loop == nil else { return }
         loop = Task { [weak self] in
             while !Task.isCancelled, self != nil {
-                await self?.sync()
+                if self?.isSyncing == false {
+                    Task { [weak self] in await self?.sync() }
+                }
                 try? await Task.sleep(for: .seconds(5))
             }
         }
     }
 
     func syncNow() async {
-        forceRequested = true
-        await sync()
+        await sync(force: true)
     }
 
-    func sync() async {
-        // A save or refresh can arrive while an upload is suspended.
-        requested = true
+    func sync(force: Bool = false) async {
+        // Keep one pending pass. A later save must never downgrade a manual refresh.
+        if pendingForce != true { pendingForce = force }
         guard !isSyncing else { return }
         isSyncing = true
         defer { isSyncing = false }
 
-        while requested {
-            requested = false
-            let force = forceRequested
-            forceRequested = false
+        while let force = pendingForce {
+            pendingForce = nil
             do {
                 try await uploadPending(force: force)
                 storageError = nil
@@ -76,6 +74,7 @@ final class SyncService {
     }
 
     static func backoff(_ attempts: Int) -> TimeInterval {
-        min(60, pow(2.0, Double(min(attempts, 6))))
+        guard attempts < 6 else { return 60 }
+        return pow(2, Double(attempts))
     }
 }

@@ -59,9 +59,13 @@ struct SyncServiceTests {
         let older = Visit(shopName: "Market", outcome: .noOrder, createdAt: .distantPast)
         container.mainContext.insert(older)
         try container.mainContext.save()
+        visit.nextRetryAt = .distantFuture
         let recorder = RecordingAPI()
         let service = SyncService(context: container.mainContext, api: recorder)
-        recorder.onUpload = { await service.syncNow() }
+        recorder.onUpload = {
+            await service.syncNow()
+            await service.sync()
+        }
         await service.sync()
         #expect(recorder.ids == [older.id, visit.id])
         #expect(!recorder.overlapped)

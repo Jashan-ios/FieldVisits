@@ -22,7 +22,7 @@ The Makefile uses Python 3 to select an available iPhone on the newest installed
 ## How sync works
 
 - Save writes to SwiftData before dismissing the form. If the write fails, the form keeps its values and shows the error. Today reads only from SwiftData.
-- A single loop checks on startup and waits five seconds between passes. Saving and returning to the foreground also trigger checks. Requests during an upload queue another pass.
+- One loop checks at startup and every five seconds, skipping ticks during an active upload. Saving, returning to the foreground or refreshing during an upload queues one more pass. Manual refresh takes priority.
 - Each pass sends eligible pending visits oldest first, including older days. The fake waits half a second and randomly fails 20% of online requests. It remembers accepted UUIDs in UserDefaults so a repeated upload counts once.
 - The app persists each result. Failures schedule another attempt after 2, 4, 8, 16, 32, then 60 seconds. The next eligible pass retries it. There is no attempt limit.
 - Pulling to refresh or switching offline simulation off bypasses the delay. Today refreshes its date range on significant clock changes and when the app becomes active.

@@ -11,7 +11,6 @@
 		059D67CF47B5F9944A12DD39 /* SyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A7B17928731F2A403A71E3E /* SyncService.swift */; };
 		0A1DB32A42E77E16A6F5FC9D /* VisitList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F578A44749A03D8C02ADEE4 /* VisitList.swift */; };
 		25BB7A9F165FBA76EBB737EF /* FakeVisitAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39B7B7C5EAA1184C835A1FD /* FakeVisitAPI.swift */; };
-		2F1792853EDD953E2EAD7083 /* VisitOutcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2112044319D5F5A9010D99F /* VisitOutcome.swift */; };
 		4675D2A4ABE0081A19EB484D /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83D79DBE9AC957B4B9B8F4FE /* TodayView.swift */; };
 		4C4CF76D7A4712BA20035023 /* FakeVisitAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FE776C63079B74BD8B9C640 /* FakeVisitAPITests.swift */; };
 		4E4A28F18A3064DFAF9B8442 /* VisitPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFD1EEDEC2F274A3CB0C2DA /* VisitPersistenceTests.swift */; };
@@ -48,7 +47,6 @@
 		CE1E2ADE7BB933AE072AEE34 /* FieldVisitsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FieldVisitsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE30A6BB68D2C63D8C24BCD3 /* FieldVisitsApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FieldVisitsApp.swift; sourceTree = "<group>"; };
 		D8D0268BCD8D87E781667869 /* SyncServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncServiceTests.swift; sourceTree = "<group>"; };
-		E2112044319D5F5A9010D99F /* VisitOutcome.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VisitOutcome.swift; sourceTree = "<group>"; };
 		F39B7B7C5EAA1184C835A1FD /* FakeVisitAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FakeVisitAPI.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -163,7 +161,6 @@
 			isa = PBXGroup;
 			children = (
 				CD1BF43398888AF191F2796F /* Visit.swift */,
-				E2112044319D5F5A9010D99F /* VisitOutcome.swift */,
 			);
 			name = Models;
 			path = Models;
@@ -271,7 +268,6 @@
 			files = (
 				E2E8E2A6AA672FE990AF4DCE /* FieldVisitsApp.swift in Sources */,
 				EB58976DC23B074434CD9E26 /* Visit.swift in Sources */,
-				2F1792853EDD953E2EAD7083 /* VisitOutcome.swift in Sources */,
 				25BB7A9F165FBA76EBB737EF /* FakeVisitAPI.swift in Sources */,
 				059D67CF47B5F9944A12DD39 /* SyncService.swift in Sources */,
 				017336FCB7BE875AD4E1CCC8 /* OfflineBanner.swift in Sources */,
